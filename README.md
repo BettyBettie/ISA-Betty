@@ -1,98 +1,144 @@
-# ISA - AI Production Copilot (Intelligent Study Assistant)
+Here is a clean **GitHub-ready README.md** you can paste directly.
+
+
+
+```markdown
+# ISA - AI Assistant System (RAG + Agent + Evaluation Framework)
 
 ## Overview
 
-ISA (Intelligent Study Assistant) is an AI-powered production debugging copilot designed to simulate real-world machine learning system failure diagnosis.
+ISA is a modular AI assistant system designed to simulate production-grade AI engineering workflows. It integrates Retrieval-Augmented Generation (RAG), an agent-based routing system, an ML debugging engine, and an evaluation framework for structured output assessment.
 
-It analyzes ML system issues, identifies likely root causes, generates structured debugging recommendations, and evaluates model outputs using a reproducible scoring framework.
+The system demonstrates how real-world AI assistants are built using modular architecture, tool routing, and evaluation-driven development.
 
-This project is built as an end-to-end AI engineering capstone covering system design, LLM integration, evaluation pipelines, and dashboard visualization.
 
 
 ## Problem Statement
 
-Machine learning systems in production frequently fail due to:
+Production machine learning systems frequently fail due to:
 
-- Data drift after deployment
+- Data drift
 - Feature pipeline failures
 - Label inconsistencies
-- Model degradation over time
-- Infrastructure and latency issues
+- Model degradation
+- Infrastructure or latency issues
 
-Debugging these issues is often time-consuming and manual.
+Diagnosing these issues manually is slow and inconsistent. ISA aims to automate structured debugging and knowledge retrieval for ML systems.
 
-ISA is designed to assist engineers by automatically analyzing system failures and producing structured diagnostic outputs.
 
 
 ## System Architecture
 
-The system follows an end-to-end ML evaluation pipeline:
+```
+
+User Query
+↓
+Agent Router
+↓
+├── RAG System (Knowledge Retrieval)
+├── Debug Engine (ML Failure Analysis)
+└── Fallback Response Layer
+
+```
+↓
+```
+
+Evaluation Framework
+↓
+Visualization + Reports + Dashboard
 
 ```
 
-Test Cases (ML Failure Scenarios)
-↓
-AI Debug Engine (Mock / OpenAI API)
-↓
-Evaluation Engine (Scoring System)
-↓
-Evaluation Results (JSON)
-↓
-Visualization Layer (Charts)
-↓
-Report Generator (PDF)
-↓
-Streamlit Dashboard (Interactive UI)
+
+
+## Core Components
+
+### 1. Retrieval-Augmented Generation (RAG)
+
+A lightweight RAG system that retrieves relevant context from an internal knowledge base.
+
+- Keyword-based retrieval (MVP implementation)
+- Supports future upgrade to embedding-based vector search
+- Provides grounded context for AI responses
+
+
+
+### 2. Agent Routing System
+
+A rule-based agent that determines how to process user input:
+
+- Routes ML failure cases to the debugging engine
+- Routes conceptual questions to the RAG system
+- Provides fallback handling for unsupported queries
+
+This simulates real-world AI agent orchestration logic.
+
+
+
+### 3. AI Debugging Engine
+
+Analyzes machine learning system failures and generates:
+
+- Likely root causes
+- Confidence level
+- Structured reasoning
+- Suggested debugging steps
+
+Supports:
+- Mock mode for local testing
+- OpenAI API mode for production use
+
+
+
+### 4. Evaluation Framework
+
+A structured evaluation system that:
+
+- Compares AI outputs against expected outputs
+- Scores responses based on structure and correctness
+- Tracks performance across multiple test cases
+- Produces percentage-based evaluation scores
+
+
+
+### 5. Batch Processing Pipeline
+
+A full pipeline that:
+
+- Runs multiple test cases
+- Generates evaluation results
+- Produces charts and visualizations
+- Exports PDF reports
+
+
+
+### 6. Visualization Layer
+
+- Generates score distribution charts using matplotlib
+- Saves timestamped experiment outputs
+- Supports performance comparison across runs
+
+
+
+### 7. Reporting System
+
+- Generates automated PDF reports
+- Includes evaluation summaries and metrics
+- Designed for submission and documentation use cases
+
+
+
+## How to Run
+
+Install dependencies:
 
 ```
 
+pip install -r requirements.txt
 
-## Features
+```
 
-### 1. AI Debugging Engine
-- Analyzes ML system failure descriptions
-- Identifies likely root causes
-- Generates structured reasoning
-- Provides debugging steps
-- Supports mock mode and OpenAI API mode
-
-
-### 2. Evaluation Framework
-- Compares AI outputs against expected answers
-- Scores outputs based on:
-  - Structural correctness
-  - Root cause alignment
-  - Reasoning quality
-- Produces normalized percentage scores
-
-
-### 3. Batch Evaluation Pipeline
-- Runs multiple test cases automatically
-- Produces reproducible evaluation results
-- Stores timestamped experiment outputs
-
-
-### 4. Visualization System
-- Generates score distribution charts
-- Saves experiment visualizations
-- Supports comparative analysis across runs
-
-
-### 5. Automated Reporting
-- Generates PDF reports from evaluation results
-- Includes scores, metadata, and summaries
-- Suitable for submission and documentation
-
-
-### 6. Interactive Dashboard
-- Built using Streamlit
-- Displays evaluation results visually
-- Allows inspection of individual test cases
-- Supports live analysis of latest runs
-
-
-### 7. One-Click Pipeline
-The full system can be executed using:
+Run full pipeline:
 
 ```
 
@@ -100,11 +146,22 @@ python -m apc.run_pipeline
 
 ```
 
-This triggers:
-- Evaluation execution
-- JSON output generation
-- Chart creation
-- PDF report generation
+Launch dashboard:
+
+```
+
+streamlit run dashboard/streamlit_app.py
+
+```
+
+Run full demo:
+
+```
+
+python run_demo.py
+
+```
+
 
 
 ## Project Structure
@@ -120,16 +177,18 @@ APC/
 │   ├── evaluation/
 │   │   └── evaluator.py
 │   │
+│   ├── rag/
+│   │   ├── simple_rag.py
+│   │   └── knowledge_base.json
+│   │
+│   ├── agent/
+│   │   └── router.py
+│   │
 │   ├── visualization/
 │   │   └── plot_scores.py
 │   │
 │   ├── reports/
 │   │   └── generate_report.py
-│   │
-│   ├── tests/
-│   │   ├── test_case_1/
-│   │   ├── test_case_2/
-│   │   └── ...
 │   │
 │   ├── artifacts/
 │   │   ├── evaluations/
@@ -139,8 +198,6 @@ APC/
 │   └── run_pipeline.py
 │
 ├── dashboard/
-│   └── streamlit_app.py
-│
 ├── run_demo.py
 ├── requirements.txt
 └── README.md
@@ -148,115 +205,34 @@ APC/
 ```
 
 
-## Example Output
-
-Final evaluation output includes:
-
-- Overall score (percentage)
-- Root cause predictions
-- Structured debugging steps
-- Reasoning explanation
-
-Example:
-
-```
-
-Final Score: 88%
-Root Causes:
-
-* Data drift after dataset update
-* Feature pipeline inconsistency
-
-Debugging Steps:
-
-* Check dataset distribution
-* Validate feature integrity
-* Compare training vs production metrics
-
-```
-
 
 ## Tech Stack
 
 - Python
+- Streamlit
 - OpenAI API (optional)
-- Streamlit (dashboard)
-- Matplotlib (visualization)
-- ReportLab (PDF generation)
-- JSON-based evaluation system
+- JSON-based RAG system (MVP)
+- Matplotlib
+- ReportLab
 
 
-## How to Run
 
-### Install dependencies
+## Key Engineering Highlights
 
-```
+- Modular AI assistant architecture
+- Retrieval-Augmented Generation (RAG)
+- Agent-based routing system
+- ML debugging engine
+- Evaluation-driven AI system design
+- End-to-end automated pipeline
 
-pip install -r requirements.txt
-
-```
-
-### Run full pipeline
-
-```
-
-python -m apc.run_pipeline
-
-```
-
-### Launch dashboard
-
-```
-
-streamlit run dashboard/streamlit_app.py
-
-```
-
-### Run full demo
-
-```
-
-python run_demo.py
-
-```
-
-
-## Output Artifacts
-
-After execution, generated outputs are stored in:
-
-```
-
-apc/artifacts/
-├── evaluations/
-├── charts/
-├── reports/
-
-```
-
-
-## Engineering Highlights
-
-This project demonstrates:
-
-- End-to-end ML system design
-- Evaluation framework engineering
-- LLM integration (mock + API modes)
-- Reproducible experiment pipelines
-- Automated reporting systems
-- Interactive AI dashboards
 
 
 ## Future Improvements
 
+- FAISS or vector database for RAG
 - FastAPI deployment layer
-- Real-time log ingestion system
-- LLM fine-tuning for domain-specific debugging
-- CI/CD integration for evaluation pipelines
-- Multi-model comparison framework
-
-## Author
-
-Betty
-
-AI Engineer Project
+- Multi-tool agent system (web, API, database tools)
+- Fine-tuned domain-specific model
+- Real-time monitoring and logging system
+```
