@@ -1,0 +1,7 @@
+{
+  "likely_root_causes": [
+    "Inference bottleneck under increased traffic",
+    "CPU saturation due to scaling limits"
+  ],
+  "confidence": "high"
+}

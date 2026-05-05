@@ -1,0 +1,13 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Environment
+.venv/
+.env
+
+# Artifacts (optional for cleaner repo)
+apc/artifacts/
+
+# OS files
+.DS_Store

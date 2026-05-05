@@ -1,0 +1,7 @@
+{
+  "likely_root_causes": [
+    "Gradual data drift over time",
+    "Model performance degradation due to distribution shift"
+  ],
+  "confidence": "medium"
+}

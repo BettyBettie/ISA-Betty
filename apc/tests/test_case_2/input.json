@@ -1,0 +1,10 @@
+{
+  "system_description": "Recommendation system",
+  "recent_change": "New ETL pipeline deployed",
+  "observed_issue": "CTR dropped from 5% to 1.5%",
+  "logs": "Warning: missing feature 'user_age'",
+  "metrics": {
+    "ctr": "1.5%",
+    "data_completeness": "low"
+  }
+}

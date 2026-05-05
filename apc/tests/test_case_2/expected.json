@@ -1,0 +1,7 @@
+{
+  "likely_root_causes": [
+    "Feature pipeline regression (missing user features)",
+    "ETL pipeline inconsistency after deployment"
+  ],
+  "confidence": "medium"
+}

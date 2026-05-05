@@ -1,0 +1,10 @@
+{
+  "system_description": "Image classification system",
+  "recent_change": "None",
+  "observed_issue": "Gradual accuracy drop over 2 weeks",
+  "logs": "No errors",
+  "metrics": {
+    "accuracy": "declining",
+    "data_drift": "medium"
+  }
+}

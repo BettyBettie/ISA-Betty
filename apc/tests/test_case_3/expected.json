@@ -1,0 +1,7 @@
+{
+  "likely_root_causes": [
+    "Decision threshold miscalibration after model upgrade",
+    "Class imbalance not handled properly"
+  ],
+  "confidence": "medium"
+}

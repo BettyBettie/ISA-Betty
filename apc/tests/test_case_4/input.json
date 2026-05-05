@@ -1,0 +1,10 @@
+{
+  "system_description": "Real-time inference API",
+  "recent_change": "Increased traffic after product launch",
+  "observed_issue": "Latency increased from 200ms to 2s",
+  "logs": "No errors",
+  "metrics": {
+    "latency": "2s",
+    "cpu_usage": "high"
+  }
+}

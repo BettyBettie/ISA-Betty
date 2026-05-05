@@ -1,0 +1,10 @@
+{
+  "system_description": "Image classification model for animal detection",
+  "recent_change": "New dataset added and retrained",
+  "observed_issue": "Accuracy dropped from 92% to 65%",
+  "logs": "Training completed successfully",
+  "metrics": {
+    "accuracy": 65,
+    "data_drift": "high"
+  }
+}

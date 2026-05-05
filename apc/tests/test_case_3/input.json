@@ -1,0 +1,10 @@
+{
+  "system_description": "Fraud detection model",
+  "recent_change": "Model version upgraded",
+  "observed_issue": "False positives increased significantly",
+  "logs": "Model loaded successfully",
+  "metrics": {
+    "precision": "low",
+    "recall": "high"
+  }
+}
