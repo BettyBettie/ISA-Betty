@@ -1,8 +1,11 @@
 import json
 import os
-
+import numpy as np
+from sentence_transformers import SentenceTransformer
 
 KNOWLEDGE_BASE_PATH = "apc/rag/knowledge_base.json"
+
+model = SentenceTransformer("all-MiniLM-L6-v2")
 
 
 def load_kb():
@@ -12,27 +15,48 @@ def load_kb():
         return json.load(f)
 
 
-def retrieve_context(query: str, top_k: int = 3):
+def build_embeddings(kb):
+    texts = [
+        doc["title"] + " " + doc["content"]
+        for doc in kb
+    ]
+    embeddings = model.encode(texts)
+    return texts, embeddings
+
+
+def cosine_similarity(a, b):
+    return np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))
+
+
+def retrieve_context(query: str, top_k: int = 3, threshold: float = 0.25):
     """
-    Simple keyword-based retrieval (MVP RAG).
-    Later can upgrade to FAISS / embeddings.
+    Improved RAG:
+    - semantic search
+    - filtering weak matches
+    - structured output
     """
+
     kb = load_kb()
+    if not kb:
+        return []
 
-    scored = []
-    for doc in kb:
-        score = 0
+    texts, kb_embeddings = build_embeddings(kb)
+    query_embedding = model.encode([query])[0]
 
-        text = (doc.get("content", "") + " " + doc.get("title", "")).lower()
-        q = query.lower().split()
+    results = []
 
-        for token in q:
-            if token in text:
-                score += 1
+    for idx, emb in enumerate(kb_embeddings):
+        score = cosine_similarity(query_embedding, emb)
 
-        if score > 0:
-            scored.append((score, doc))
+        if score >= threshold:
+            results.append({
+                "title": kb[idx]["title"],
+                "content": kb[idx]["content"],
+                "score": round(float(score), 3),
+                "reason": "Semantic similarity match between query and knowledge base"
+            })
 
-    scored.sort(reverse=True, key=lambda x: x[0])
+    # sort best first
+    results.sort(key=lambda x: x["score"], reverse=True)
 
-    return [doc for _, doc in scored[:top_k]]
+    return results[:top_k]

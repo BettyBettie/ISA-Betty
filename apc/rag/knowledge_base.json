@@ -1,14 +1,14 @@
 [
   {
     "title": "Data Drift",
-    "content": "Data drift happens when training and production data distributions change over time."
+    "content": "Data drift happens when production data distribution changes compared to training data."
   },
   {
-    "title": "Label Inconsistency",
-    "content": "Label noise or inconsistent labeling can degrade model performance significantly."
+    "title": "Label Noise",
+    "content": "Incorrect or inconsistent labels reduce model performance and reliability."
   },
   {
-    "title": "Feature Missing Issue",
-    "content": "Missing features in production pipelines can cause performance drop or prediction failure."
+    "title": "Feature Missing",
+    "content": "Missing or unavailable features in production pipelines cause degraded predictions."
   }
 ]

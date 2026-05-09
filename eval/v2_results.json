@@ -1,0 +1,22 @@
+[
+  {
+    "question": "What is overfitting?",
+    "v2_answer": "Overfitting is a modeling error that occurs when a machine learning model learns the details and noise in the training data to the extent that it negatively impacts the model\u2019s performance on new, unseen data. This often results in a model that is very accurate on the training dataset but performs poorly on validation or test datasets because it has not generalized well beyond the specific examples it was trained on."
+  },
+  {
+    "question": "Explain gradient descent",
+    "v2_answer": "Gradient descent is an optimization algorithm used to minimize a loss function by iteratively adjusting the parameters of a model. It works by calculating the gradient (or slope) of the loss function with respect to the model parameters and then updating the parameters in the opposite direction of the gradient. This process continues until the algorithm converges to a minimum point where the loss function is at its lowest value. In essence, gradient descent helps in finding the optimal settings for models such as neural networks by gradually reducing the error in predictions."
+  },
+  {
+    "question": "What is bias variance tradeoff?",
+    "v2_answer": "The bias-variance tradeoff is a fundamental concept in machine learning that describes the balance between two types of errors that affect the performance of a predictive model:\n\n1. **Bias** refers to the error introduced by approximating a real-world problem, which may be complex, by a simplified model. High bias can lead to underfitting, where the model fails to capture the underlying trends in the data.\n\n2. **Variance** refers to the error introduced by the model's sensitivity to fluctuations in the training dataset. High variance can lead to overfitting, where the model learns noise from the training data rather than the intended patterns.\n\nThe tradeoff indicates that as you decrease bias by using a more complex model, variance typically increases, and vice versa. The goal is to find the right balance that minimizes overall prediction error on new, unseen data."
+  },
+  {
+    "question": "What is a loss function?",
+    "v2_answer": "A loss function is a mathematical function used in machine learning to measure the difference between the predicted output of a model and the actual output (ground truth). It quantifies how well or poorly the model is performing, guiding the optimization process during training by providing a metric that the model aims to minimize."
+  },
+  {
+    "question": "How do neural networks work?",
+    "v2_answer": "Neural networks are computational models inspired by the human brain, consisting of interconnected layers of nodes (neurons). Each node processes input data, applies a transformation, usually through a weighted sum followed by a nonlinear activation function, and passes the output to the next layer. The network learns patterns in the data through a training process that adjusts the weights based on the difference between predicted and actual outputs, typically using backpropagation. This allows neural networks to perform tasks such as classification, regression, and more complex functions like language understanding and image recognition."
+  }
+]

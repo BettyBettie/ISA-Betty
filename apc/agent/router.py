@@ -1,41 +1,49 @@
-from apc.rag.simple_rag import retrieve_context
+from apc.rag.rag_llm import answer_with_rag
 from apc.core.debug_engine import analyze_ml_issue
+from apc.core.system_prompt import load_system_prompt
 
 
 def route_query(query: str, input_data: dict = None):
     """
-    Decides which tool to use:
-    - RAG for knowledge questions
-    - Debug engine for ML failures
+    Unified Agent Router:
+    - routes between RAG + LLM
+    - ML debugging engine
+    - fallback handling
     """
 
+    system_prompt = load_system_prompt()
     query_lower = query.lower()
 
+    print(f"[ROUTER] Query received: {query}")
+
     # ------------------------
-    # 1. ML debugging route
+    # 1. ML DEBUGGING MODE
     # ------------------------
     if input_data is not None:
+        print("[ROUTER] Mode: DEBUG_ENGINE")
+
         return {
             "mode": "debug_engine",
+            "system_prompt_used": True,
             "result": analyze_ml_issue(input_data)
         }
 
     # ------------------------
-    # 2. RAG route
+    # 2. RAG + LLM MODE
     # ------------------------
-    if "what" in query_lower or "explain" in query_lower or "why" in query_lower:
-        context = retrieve_context(query)
+    if any(keyword in query_lower for keyword in ["what", "why", "how", "explain"]):
+        print("[ROUTER] Mode: RAG_LLM")
 
-        return {
-            "mode": "rag",
-            "context": context,
-            "answer": "Retrieved knowledge-based context"
-        }
+        return answer_with_rag(query)
 
     # ------------------------
-    # 3. fallback
+    # 3. FALLBACK MODE
     # ------------------------
+    print("[ROUTER] Mode: FALLBACK")
+
     return {
-        "mode": "general_llm",
-        "answer": "Use LLM here (optional future upgrade)"
+        "mode": "fallback",
+        "system_prompt_used": True,
+        "query": query,
+        "answer": "No matching route found. Extend agent capabilities."
     }
